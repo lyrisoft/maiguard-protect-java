@@ -1,0 +1,105 @@
+{
+  "sourceId": "00000000-0000-4000-8000-000000000001",
+  "timestamp": "1800000000000",
+  "request": {
+    "version": 1,
+    "operation": "assess",
+    "requestId": "00000000-0000-4000-8000-000000000002",
+    "contextId": "00000000-0000-4000-8000-000000000003",
+    "kind": "LOGIN",
+    "route": "/login",
+    "outcome": "REQUEST",
+    "networkKey": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "body": "{\"version\":1,\"operation\":\"assess\",\"requestId\":\"00000000-0000-4000-8000-000000000002\",\"contextId\":\"00000000-0000-4000-8000-000000000003\",\"kind\":\"LOGIN\",\"route\":\"/login\",\"outcome\":\"REQUEST\",\"networkKey\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+  "signingInput": "maiguard-protect-application-v1\n00000000-0000-4000-8000-000000000001\n1800000000000\n{\"version\":1,\"operation\":\"assess\",\"requestId\":\"00000000-0000-4000-8000-000000000002\",\"contextId\":\"00000000-0000-4000-8000-000000000003\",\"kind\":\"LOGIN\",\"route\":\"/login\",\"outcome\":\"REQUEST\",\"networkKey\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+  "cases": [
+    {
+      "name": "observe",
+      "decision": {
+        "requestId": "00000000-0000-4000-8000-000000000002",
+        "action": "ALLOW",
+        "recommendation": "CHALLENGE",
+        "evidence": {
+          "status": "CORROBORATED",
+          "reasons": [
+            "RELATED_NETWORK_MATCH"
+          ],
+          "observationCount": 5,
+          "networkCount": 1,
+          "subjectCount": 0
+        },
+        "actionExpiresAt": null
+      },
+      "valid": true
+    },
+    {
+      "name": "wrong request",
+      "decision": {
+        "requestId": "00000000-0000-4000-8000-000000000001",
+        "action": "ALLOW",
+        "recommendation": "CHALLENGE",
+        "evidence": {
+          "status": "CORROBORATED",
+          "reasons": [],
+          "observationCount": 5,
+          "networkCount": 1,
+          "subjectCount": 0
+        },
+        "actionExpiresAt": null
+      },
+      "valid": false
+    },
+    {
+      "name": "unsupported action",
+      "decision": {
+        "requestId": "00000000-0000-4000-8000-000000000002",
+        "action": "BLOCK",
+        "recommendation": "CHALLENGE",
+        "evidence": {
+          "status": "CORROBORATED",
+          "reasons": [],
+          "observationCount": 5,
+          "networkCount": 1,
+          "subjectCount": 0
+        },
+        "actionExpiresAt": null
+      },
+      "valid": false
+    },
+    {
+      "name": "expired",
+      "decision": {
+        "requestId": "00000000-0000-4000-8000-000000000002",
+        "action": "CHALLENGE",
+        "recommendation": "CHALLENGE",
+        "evidence": {
+          "status": "CORROBORATED",
+          "reasons": [],
+          "observationCount": 5,
+          "networkCount": 1,
+          "subjectCount": 0
+        },
+        "actionExpiresAt": "2000-01-01T00:00:00.000Z"
+      },
+      "valid": false
+    },
+    {
+      "name": "unbounded",
+      "decision": {
+        "requestId": "00000000-0000-4000-8000-000000000002",
+        "action": "CHALLENGE",
+        "recommendation": "CHALLENGE",
+        "evidence": {
+          "status": "CORROBORATED",
+          "reasons": [],
+          "observationCount": 5,
+          "networkCount": 1,
+          "subjectCount": 0
+        },
+        "actionExpiresAt": "2099-01-01T00:00:00.000Z"
+      },
+      "valid": false
+    }
+  ]
+}
