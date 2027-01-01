@@ -3,7 +3,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.maiguard</groupId>
-  <artifactId>protect-java</artifactId>
+  <artifactId>maiguard-protect-java</artifactId>
   <version>0.1.1</version>
   <name>MaiGuard Protect for Java</name>
   <description>Signed Protect client and Jakarta Servlet filter for Java servers</description>

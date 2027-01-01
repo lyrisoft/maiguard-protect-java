@@ -54,7 +54,7 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          jars=(target/protect-java-*-sources.jar)
+          jars=(target/maiguard-protect-java-*-sources.jar)
           [[ ${#jars[@]} -eq 1 ]] || { echo "::error::Expected one Protect Java sources archive."; exit 1; }
           stem=${jars[0]%-sources.jar}
           mvn --batch-mode --no-transfer-progress org.apache.maven.plugins:maven-deploy-plugin:3.1.4:deploy-file \
