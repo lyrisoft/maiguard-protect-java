@@ -16,7 +16,7 @@ Add the GitHub Packages repository and dependency to your application's POM. Use
 <dependencies>
   <dependency>
     <groupId>com.maiguard</groupId>
-    <artifactId>protect-java</artifactId>
+    <artifactId>maiguard-protect-java</artifactId>
     <version>0.1.1</version>
   </dependency>
 </dependencies>
